@@ -164,11 +164,10 @@ function tradeSummaryStats(rows) {
   const winners = exitRows.filter((row) => row.netPnl > 0).length;
   const losers = exitRows.filter((row) => row.netPnl < 0).length;
   const totalNetPnl = rows.reduce((sum, row) => sum + (Number(row.netPnl) || 0), 0);
-  const lastCumulative = [...rows].reverse().find((row) => row.cumulativePnl !== null)?.cumulativePnl ?? 0;
   const winRate = exitRows.length ? (winners / exitRows.length) * 100 : 0;
   const totalTrades = new Set(rows.map((row) => row.tradeNumber)).size;
 
-  return { totalTrades, winners, losers, totalNetPnl, lastCumulative, winRate };
+  return { totalTrades, winners, losers, totalNetPnl, winRate };
 }
 
 function renderTradeSummary(rows) {
@@ -179,7 +178,6 @@ function renderTradeSummary(rows) {
     <span>Losers <strong class="loss">${stats.losers}</strong></span>
     <span>Win Rate <strong>${stats.winRate.toFixed(1)}%</strong></span>
     <span>Total Net P&L <strong>${formatPnl(stats.totalNetPnl)}</strong></span>
-    <span>Cumulative P&L <strong>${formatPnl(stats.lastCumulative)}</strong></span>
   `;
 }
 
@@ -207,9 +205,6 @@ function renderTradeHistory(rows) {
           </td>
           <td>${row.fill_time ? formatTime(row.fill_time) : '<span class="neutral">--</span>'}</td>
           <td>${formatPnl(row.netPnl)}</td>
-          <td>${formatExcursion(row.favorableExcursion, true)}</td>
-          <td>${formatExcursion(row.adverseExcursion, false)}</td>
-          <td>${formatPnl(row.cumulativePnl)}</td>
         </tr>
       `
     )
@@ -435,7 +430,7 @@ async function loadVerifyTrade() {
 function exportRowsToCSV(rows) {
   if (!rows || !rows.length) return null;
   const headers = [
-    'tradeNumber','type','dateTime','signal','price','size','openCandleTime','fill_status','fill_time','netPnl','favorableExcursion','adverseExcursion','cumulativePnl'
+    'tradeNumber','type','dateTime','signal','price','size','openCandleTime','fill_status','fill_time','netPnl'
   ];
 
   const csv = [headers.join(',')];

@@ -883,7 +883,7 @@ async def evaluate_trade_execution(ticker_price: float, event_time: int | None) 
             buy_trigger_price = Decimal(trade_levels["buy_trigger_price"]).quantize(price_tick_size)
             sell_trigger_price = Decimal(trade_levels["sell_trigger_price"]).quantize(price_tick_size)
             next_position_type = None
-            execution_price = price
+            execution_price = None
 
             if (
                 position_type == "long"
@@ -891,14 +891,16 @@ async def evaluate_trade_execution(ticker_price: float, event_time: int | None) 
                 and current_low <= price <= current_high
             ):
                 next_position_type = "short"
+                execution_price = sell_trigger_price
             elif (
                 position_type == "short"
                 and price >= buy_trigger_price
                 and current_low <= price <= current_high
             ):
                 next_position_type = "long"
+                execution_price = buy_trigger_price
 
-            if next_position_type is None:
+            if next_position_type is None or execution_price is None:
                 continue
 
             row = insert_execution_trade(

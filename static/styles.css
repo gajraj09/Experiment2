@@ -491,7 +491,7 @@ h1 {
 .trade-table {
   width: 100%;
   min-width: 1160px;
-  table-layout: fixed;
+  table-layout: auto;
   border-collapse: collapse;
   color: var(--terminal-text);
   font-size: 12px;
@@ -501,6 +501,7 @@ h1 {
 .trade-table td {
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .trade-table th {
@@ -528,6 +529,47 @@ h1 {
 .trade-table td:nth-child(3),
 .trade-table td:nth-child(4) {
   text-align: left;
+}
+
+.trade-table th:nth-child(1),
+.trade-table td:nth-child(1) {
+  min-width: 70px;
+}
+.trade-table th:nth-child(2),
+.trade-table td:nth-child(2) {
+  min-width: 70px;
+}
+.trade-table th:nth-child(3),
+.trade-table td:nth-child(3) {
+  min-width: 160px;
+}
+.trade-table th:nth-child(4),
+.trade-table td:nth-child(4) {
+  min-width: 90px;
+}
+.trade-table th:nth-child(5),
+.trade-table td:nth-child(5) {
+  min-width: 100px;
+}
+.trade-table th:nth-child(6),
+.trade-table td:nth-child(6) {
+  min-width: 80px;
+}
+.trade-table th:nth-child(7),
+.trade-table td:nth-child(7) {
+  min-width: 140px;
+}
+.trade-table th:nth-child(8),
+.trade-table td:nth-child(8) {
+  min-width: 90px;
+}
+.trade-table th:nth-child(9),
+.trade-table td:nth-child(9) {
+  min-width: 140px;
+}
+.trade-table th:nth-child(10),
+.trade-table td:nth-child(10) {
+  min-width: 120px;
 }
 
 .trade-table td {
